@@ -1,0 +1,626 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz do Gustavo 💙</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        linear-gradient(rgba(5, 15, 35, 0.82), rgba(5, 15, 35, 0.92)),
+        url("mavel.png") center / cover fixed;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 620px;
+      background: rgba(13, 30, 59, 0.96);
+      border: 1px solid rgba(130, 170, 230, 0.25);
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    h1 {
+      text-align: center;
+      color: #8dbaff;
+      margin-bottom: 10px;
+      font-size: 29px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #d0dced;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      margin: 16px 0 8px;
+      font-weight: 600;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #49658e;
+      border-radius: 9px;
+      background: #101f39;
+      color: white;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #80b4ff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .question {
+      background: #172c4c;
+      border: 1px solid #29476e;
+      border-radius: 12px;
+      padding: 17px;
+      margin: 17px 0;
+    }
+
+    .question p {
+      font-weight: 600;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      margin: 7px 0;
+      background: #20395d;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .option:hover {
+      background: #2c4d78;
+    }
+
+    .option input {
+      width: auto;
+      accent-color: #80b4ff;
+      cursor: pointer;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 9px;
+      background: #3979c9;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #5594e6;
+    }
+
+    .secondary {
+      background: #344b6b;
+    }
+
+    .secondary:hover {
+      background: #496486;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #resultado {
+      text-align: center;
+      margin-top: 20px;
+      line-height: 1.7;
+    }
+
+    #resultado h2 {
+      color: #8dbaff;
+      margin-bottom: 12px;
+    }
+
+    .admin-area {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid #38516f;
+    }
+
+    .admin-area h3 {
+      color: #8dbaff;
+      margin-bottom: 10px;
+    }
+
+    .participant {
+      background: #172c4c;
+      border: 1px solid #29476e;
+      padding: 13px;
+      border-radius: 9px;
+      margin: 10px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .participant strong {
+      color: #9bc4ff;
+    }
+
+    .small {
+      color: #b8c9df;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    .footer {
+      text-align: center;
+      color: #9eb1cb;
+      font-size: 12px;
+      margin-top: 20px;
+    }
+
+    .error {
+      color: #ffaaaa;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .success {
+      color: #a8d5ff;
+      margin-top: 10px;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <section id="inicio">
+      <h1>Quanto você me conhece? 💙</h1>
+      <p class="subtitle">
+        Vamos descobrir se você realmente me conhece!
+        Responda às perguntas e veja sua pontuação no final.
+      </p>
+
+      <label for="nome">Qual é o seu nome?</label>
+      <input type="text" id="nome" placeholder="Digite seu nome">
+
+      <button onclick="iniciarQuiz()">Começar quiz</button>
+    </section>
+
+    <section id="quiz" class="hidden">
+      <h1>Quiz do Gustavo 💙</h1>
+      <p class="subtitle">Responda com atenção!</p>
+
+      <form id="quizForm">
+
+        <div class="question">
+          <p>1. Qual é meu personagem favorito da Marvel?</p>
+
+          <label class="option">
+            <input type="radio" name="q1" value="Homem de Ferro">
+            Homem de Ferro
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q1" value="Homem-Aranha">
+            Homem-Aranha
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q1" value="Feiticeira Escarlate">
+            Feiticeira Escarlate
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q1" value="Thor">
+            Thor
+          </label>
+        </div>
+
+        <div class="question">
+          <p>2. Qual curso eu faço?</p>
+
+          <label class="option">
+            <input type="radio" name="q2" value="Medicina">
+            Medicina
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q2" value="Agronegócio">
+            Agronegócio
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q2" value="Engenharia Agronômica">
+            Engenharia Agronômica
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q2" value="Direito">
+            Direito
+          </label>
+        </div>
+
+        <div class="question">
+          <p>3. Qual é minha cor favorita?</p>
+
+          <label class="option">
+            <input type="radio" name="q3" value="Preto">
+            Preto
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q3" value="Vermelho">
+            Vermelho
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q3" value="Azul">
+            Azul
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q3" value="Verde">
+            Verde
+          </label>
+        </div>
+
+        <div class="question">
+          <p>4. Qual é meu gosto musical?</p>
+
+          <label class="option">
+            <input type="radio" name="q4" value="Funk">
+            Funk
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q4" value="Rock">
+            Rock
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q4" value="Pop">
+            Pop
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q4" value="Sertanejo">
+            Sertanejo
+          </label>
+        </div>
+
+        <div class="question">
+          <p>5. Qual é meu gênero de filme favorito?</p>
+
+          <label class="option">
+            <input type="radio" name="q5" value="Comédia">
+            Comédia
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q5" value="Romance">
+            Romance
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q5" value="Ação">
+            Ação
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q5" value="Terror">
+            Terror
+          </label>
+        </div>
+
+        <div class="question">
+          <p>6. Qual é minha cantora favorita?</p>
+
+          <label class="option">
+            <input type="radio" name="q6" value="Ana Castela">
+            Ana Castela
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q6" value="Maiara & Maraisa">
+            Maiara & Maraisa
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q6" value="Marília Mendonça">
+            Marília Mendonça
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q6" value="Simone Mendes">
+            Simone Mendes
+          </label>
+        </div>
+
+        <div class="question">
+          <p>O que você mais gosta em mim? 💙</p>
+          <textarea id="respostaAberta" placeholder="Escreva sua resposta..."></textarea>
+        </div>
+
+        <button type="button" onclick="finalizarQuiz()">
+          Finalizar quiz
+        </button>
+
+      </form>
+    </section>
+
+    <section id="resultado" class="hidden">
+      <h2>Resultado do quiz! 🏆</h2>
+      <p id="mensagemResultado"></p>
+      <p id="pontuacao"></p>
+
+      <button onclick="location.reload()">Voltar ao início</button>
+    </section>
+
+    <section class="admin-area">
+      <button class="secondary" onclick="mostrarLogin()">
+        Acesso administrativo
+      </button>
+
+      <div id="loginAdmin" class="hidden">
+        <label for="senhaAdmin">Senha administrativa</label>
+        <input type="password" id="senhaAdmin" placeholder="Digite a senha">
+
+        <button onclick="entrarAdmin()">Entrar</button>
+        <p id="erroAdmin" class="error"></p>
+      </div>
+
+      <div id="painelAdmin" class="hidden">
+        <h3>📊 Painel administrativo</h3>
+        <p id="totalParticipantes"></p>
+        <div id="ranking"></div>
+
+        <button onclick="baixarResultados()">
+          Baixar resultados em TXT
+        </button>
+
+        <button class="secondary" onclick="sairAdmin()">
+          Sair do painel
+        </button>
+      </div>
+    </section>
+
+    <p class="footer">Feito com carinho 💙</p>
+
+  </div>
+
+  <script>
+    const respostasCorretas = {
+      q1: "Feiticeira Escarlate",
+      q2: "Engenharia Agronômica",
+      q3: "Azul",
+      q4: "Sertanejo",
+      q5: "Terror",
+      q6: "Marília Mendonça"
+    };
+
+    const CHAVE_RESULTADOS = "quiz_gustavo_resultados";
+    const SENHA_ADMIN = "242211";
+
+    let nomeParticipante = "";
+
+    function obterResultados() {
+      try {
+        return JSON.parse(localStorage.getItem(CHAVE_RESULTADOS)) || [];
+      } catch (erro) {
+        return [];
+      }
+    }
+
+    function iniciarQuiz() {
+      const nome = document.getElementById("nome").value.trim();
+
+      if (!nome) {
+        alert("Por favor, digite seu nome!");
+        return;
+      }
+
+      nomeParticipante = nome;
+
+      document.getElementById("inicio").classList.add("hidden");
+      document.getElementById("quiz").classList.remove("hidden");
+    }
+
+    function finalizarQuiz() {
+      let pontos = 0;
+
+      for (let i = 1; i <= 6; i++) {
+        const selecionada = document.querySelector(
+          `input[name="q${i}"]:checked`
+        );
+
+        if (!selecionada) {
+          alert(`Responda à pergunta ${i} antes de finalizar!`);
+          return;
+        }
+
+        if (selecionada.value === respostasCorretas[`q${i}`]) {
+          pontos++;
+        }
+      }
+
+      const respostaAberta =
+        document.getElementById("respostaAberta").value.trim();
+
+      const participante = {
+        nome: nomeParticipante,
+        pontos: pontos,
+        total: 6,
+        resposta: respostaAberta || "Não respondeu.",
+        data: new Date().toLocaleString("pt-BR")
+      };
+
+      const resultados = obterResultados();
+      resultados.push(participante);
+
+      localStorage.setItem(
+        CHAVE_RESULTADOS,
+        JSON.stringify(resultados)
+      );
+
+      document.getElementById("quiz").classList.add("hidden");
+      document.getElementById("resultado").classList.remove("hidden");
+
+      let mensagem = "";
+
+      if (pontos < 3) {
+        mensagem = "Tem certeza que é meu amigo? 😂";
+      } else if (pontos <= 4) {
+        mensagem = "Você me conhece razoavelmente bem! 💙";
+      } else {
+        mensagem = "Você realmente me conhece muito bem! 🏆";
+      }
+
+      document.getElementById("mensagemResultado").textContent = mensagem;
+
+      document.getElementById("pontuacao").textContent =
+        `Você acertou ${pontos} de 6 perguntas!`;
+    }
+
+    function mostrarLogin() {
+      document.getElementById("loginAdmin").classList.toggle("hidden");
+      document.getElementById("erroAdmin").textContent = "";
+    }
+
+    function entrarAdmin() {
+      const senha = document.getElementById("senhaAdmin").value;
+
+      if (senha !== SENHA_ADMIN) {
+        document.getElementById("erroAdmin").textContent =
+          "Senha incorreta!";
+        return;
+      }
+
+      document.getElementById("erroAdmin").textContent = "";
+      document.getElementById("loginAdmin").classList.add("hidden");
+      document.getElementById("painelAdmin").classList.remove("hidden");
+
+      carregarRanking();
+    }
+
+    function carregarRanking() {
+      const resultados = obterResultados();
+
+      resultados.sort((a, b) => b.pontos - a.pontos);
+
+      document.getElementById("totalParticipantes").textContent =
+        `Total de participantes: ${resultados.length}`;
+
+      const ranking = document.getElementById("ranking");
+      ranking.innerHTML = "";
+
+      if (resultados.length === 0) {
+        ranking.textContent = "Ainda não há participantes.";
+        return;
+      }
+
+      resultados.forEach((pessoa, indice) => {
+        const div = document.createElement("div");
+        div.className = "participant";
+
+        const titulo = document.createElement("strong");
+        titulo.textContent =
+          `${indice + 1}º lugar — ${pessoa.nome}`;
+
+        const pontos = document.createElement("p");
+        pontos.textContent =
+          `Pontuação: ${pessoa.pontos}/${pessoa.total}`;
+
+        const data = document.createElement("p");
+        data.className = "small";
+        data.textContent = `Data: ${pessoa.data}`;
+
+        const resposta = document.createElement("p");
+        resposta.className = "small";
+        resposta.textContent =
+          `O que mais gosta em mim: ${pessoa.resposta}`;
+
+        div.append(titulo, pontos, data, resposta);
+        ranking.appendChild(div);
+      });
+    }
+
+    function baixarResultados() {
+      const resultados = obterResultados();
+
+      if (resultados.length === 0) {
+        alert("Ainda não existem resultados para baixar.");
+        return;
+      }
+
+      resultados.sort((a, b) => b.pontos - a.pontos);
+
+      let texto = "RESULTADOS DO QUIZ DO GUSTAVO\n";
+      texto += "====================================\n\n";
+
+      resultados.forEach((pessoa, indice) => {
+        texto += `${indice + 1}º LUGAR\n`;
+        texto += `Nome: ${pessoa.nome}\n`;
+        texto += `Pontuação: ${pessoa.pontos}/${pessoa.total}\n`;
+        texto += `Data: ${pessoa.data}\n`;
+        texto += `O que mais gosta em mim: ${pessoa.resposta}\n`;
+        texto += "------------------------------------\n";
+      });
+
+      const arquivo = new Blob(
+        [texto],
+        { type: "text/plain;charset=utf-8" }
+      );
+
+      const url = URL.createObjectURL(arquivo);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "resultados_quiz_gustavo.txt";
+      link.click();
+
+      URL.revokeObjectURL(url);
+    }
+
+    function sairAdmin() {
+      document.getElementById("painelAdmin").classList.add("hidden");
+      document.getElementById("senhaAdmin").value = "";
+    }
+  </script>
+
+</body>
+</html>
